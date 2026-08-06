@@ -1,69 +1,166 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import {
+  ImageDown,
+  RefreshCw,
+  Scaling,
+  Crop,
+  Stamp,
+  Eraser,
+  ShieldOff,
+  FileImage,
+  Film,
+  Clapperboard,
+  Music,
+  AudioLines,
+  Files,
+  Scissors,
+  FileArchive,
+  Images,
+  QrCode,
+  Braces,
+  Binary,
+  Palette,
+  Hash,
+  Fingerprint,
+  Link as LinkIcon,
+  KeyRound,
+  Regex,
+  KeySquare,
+  GitCompare,
+  Text,
+  FileText,
+  Spline,
+  Paintbrush,
+  Clock,
+  Wrench,
+  Star,
+  type LucideIcon,
+} from "lucide-react";
+import { TOOLS, CATEGORY_LABELS } from "@/lib/tools";
+import type { ToolCategory } from "@/types";
+import { useFavorites } from "@/stores/favorites";
+import { useRecent } from "@/stores/recent";
+import { Badge } from "@/components/ui/badge";
+
+const ICONS: Record<string, LucideIcon> = {
+  ImageDown,
+  RefreshCw,
+  Scaling,
+  Crop,
+  Stamp,
+  Eraser,
+  ShieldOff,
+  FileImage,
+  Film,
+  Clapperboard,
+  Music,
+  AudioLines,
+  Files,
+  Scissors,
+  FileArchive,
+  Images,
+  QrCode,
+  Braces,
+  Binary,
+  Palette,
+  Hash,
+  Fingerprint,
+  Link: LinkIcon,
+  KeyRound,
+  Regex,
+  KeySquare,
+  GitCompare,
+  Text,
+  FileText,
+  Spline,
+  Paintbrush,
+  Clock,
+};
+
+const CATEGORY_ORDER: ToolCategory[] = ["image", "video", "audio", "pdf", "qr", "dev"];
+
+export default function HomePage() {
+  const favorites = useFavorites((s) => s.favorites);
+  const recent = useRecent((s) => s.recent);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="mx-auto flex max-w-6xl flex-col gap-10">
+      <section className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-muted/80 via-background to-muted/40 px-6 py-10 md:px-10">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.7_0.05_250/0.15),transparent_50%)]" />
+        <div className="relative">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Wrench className="size-4" />
+            Local-first toolkit
+          </div>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
+            Utility Tool
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-2 max-w-xl text-muted-foreground">
+            Compress, convert and transform files on your machine. No uploads, no
+            limits, no subscriptions — {TOOLS.length} tools ready locally.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      {favorites.length > 0 ? (
+        <section>
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-medium">
+            <Star className="size-4 text-amber-500" /> Favorites
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.filter((t) => favorites.includes(t.id)).map((tool) => (
+              <ToolCard key={tool.id} tool={tool} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {recent.length > 0 ? (
+        <section>
+          <h2 className="mb-3 text-lg font-medium">Recent</h2>
+          <div className="flex flex-wrap gap-2">
+            {recent.map((r) => (
+              <Link key={r.toolId} href={r.href}>
+                <Badge variant="secondary">{r.toolName}</Badge>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {CATEGORY_ORDER.map((category) => {
+        const tools = TOOLS.filter((t) => t.category === category);
+        return (
+          <section key={category}>
+            <h2 className="mb-3 text-lg font-medium">{CATEGORY_LABELS[category]}</h2>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {tools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
+  );
+}
+
+function ToolCard({ tool }: { tool: (typeof TOOLS)[number] }) {
+  const Icon = ICONS[tool.icon] ?? Wrench;
+  return (
+    <Link
+      href={tool.href}
+      className="group flex gap-3 rounded-xl border bg-card p-4 transition-colors hover:bg-muted/50"
+    >
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+        <Icon className="size-5 text-muted-foreground transition-colors group-hover:text-foreground" />
+      </div>
+      <div className="min-w-0">
+        <p className="font-medium">{tool.name}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">{tool.description}</p>
+      </div>
+    </Link>
   );
 }

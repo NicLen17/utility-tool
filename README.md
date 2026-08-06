@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Utility Tool
 
-## Getting Started
+Suite local-first de utilidades para imágenes, video, audio, PDFs, códigos QR y herramientas de desarrollador.
 
-First, run the development server:
+Procesa archivos **en tu máquina** con Next.js + Sharp + FFmpeg. Sin subidas a la nube, sin límites diarios y sin suscripciones.
+
+## Por qué existe
+
+Las herramientas online más usadas (compresores, convertidores, PDF tools) suelen imponer:
+
+- Límites de tamaño o de usos diarios
+- Suscripciones para funciones básicas
+- Subida de archivos a servidores de terceros
+
+Utility Tool reemplaza ese flujo con una app que corrés en local (`localhost`) y mantiene tus archivos privados.
+
+## Stack
+
+| Capa | Tecnología |
+|------|------------|
+| Framework | Next.js 16 (App Router) |
+| Lenguaje | TypeScript (strict) |
+| UI | Tailwind CSS 4 + shadcn/ui |
+| Imágenes | Sharp |
+| Video / Audio | FFmpeg (`fluent-ffmpeg`) |
+| PDF | pdf-lib |
+| QR / SVG | qrcode, svgo |
+
+## Requisitos
+
+- Node.js 20+
+- [FFmpeg](https://ffmpeg.org/) en el PATH (solo para video y audio)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Windows (Chocolatey)
+choco install ffmpeg
+
+# macOS
+brew install ffmpeg
+
+# Verificar
+ffmpeg -version
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Instalación y uso
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abrí [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+```bash
+# Producción local
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Comando | Descripción |
+|---------|-------------|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm run start` | Servidor de producción |
+| `npm run lint` | ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Herramientas incluidas
 
-## Deploy on Vercel
+### Imagen
+- Compresor (modo batch)
+- Convertidor de formato (JPG, PNG, WebP, AVIF, TIFF, GIF, BMP)
+- Redimensionador con presets de redes sociales
+- Recorte y rotación
+- Marca de agua
+- Remoción de fondo (heurística local)
+- Removedor de EXIF / metadata
+- Imágenes → PDF
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Video y audio
+- Compresor y convertidor de video (MP4, WebM, MOV, AVI, MKV)
+- Compresor y convertidor de audio (MP3, WAV, FLAC, OGG, AAC, M4A)
+- Detección de FFmpeg con guía de instalación
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### PDF
+- Unir, dividir y comprimir
+- PDF → imágenes
+- Imágenes → PDF
+
+### QR
+- Texto, URL, WiFi y vCard (PNG / SVG)
+
+### Developer
+- JSON formatter, Base64, color picker, hash, UUID, URL encoder
+- Password generator, regex tester, JWT decoder, diff checker
+- Lorem ipsum, Markdown preview, SVG optimizer
+- CSS gradient generator, cron builder
+
+## UX
+
+- Sidebar por categorías
+- Búsqueda de herramientas (`Ctrl+K` / `Cmd+K`)
+- Favoritos y recientes (localStorage)
+- Tema claro / oscuro
+- Layout responsive
+
+## Privacidad
+
+- El procesamiento pesado corre en API routes locales de Node.js
+- No hay backend remoto ni telemetría de archivos
+- Favoritos y recientes solo viven en el navegador
+
+## Despliegue
+
+Esta app está pensada para **uso local**.
+
+En Vercel pueden funcionar las herramientas livianas (dev tools, QR, imágenes pequeñas), pero:
+
+- Video/audio requieren FFmpeg del sistema
+- Hay límites de tamaño de request y de timeout
+- Los archivos dejarían de ser 100% locales
+
+Para acceso remoto con las mismas capacidades, usá un VPS o Docker con FFmpeg instalado.
+
+## Documentación
+
+- [PRD.md](./PRD.md) — Product Requirements Document
+
+## Licencia
+
+Uso personal / proyecto privado. Ajustá la licencia según tus necesidades.
